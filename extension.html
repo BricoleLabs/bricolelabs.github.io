@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Extension Arc-en-syllabes</title>
 <meta name="claude:search" content="Page de présentation d'une extension de navigateur qui colore les syllabes des pages web en français, grise les lettres muettes et propose une police pour lecteurs dyslexiques. Elle montre des captures d'écran de pages colorées, la liste des aides et la façon dont la vie privée est protégée.">
-<meta name="description" content="L’extension Arc-en-syllabes colore les syllabes de n’importe quelle page web en français, grise les lettres muettes et adapte la lecture. Bientôt sur Chrome, Edge et Firefox.">
+<meta name="description" content="L’extension Arc-en-syllabes colore les syllabes de n’importe quelle page web en français, grise les lettres muettes et adapte la lecture. Bientôt sur Firefox, Edge et Chrome.">
 <link rel="canonical" href="https://bricolelabs.github.io/extension.html">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -39,15 +39,25 @@
 .tete p{color:#e3eefb;font-size:clamp(17px,1.6vw,20px);max-width:48ch}
 .tete img{border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
 .bientot{display:inline-block;background:var(--jaune);color:#14202e;font-weight:700;border-radius:999px;padding:4px 14px;margin-bottom:14px;font-size:15px}
-.tete .magasins{font-weight:700;color:#fff;margin:0}
+.boutiques{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.boutique{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;line-height:1.25}
+.boutique b{font-size:16px}
+.boutique small{font-size:13px;color:#d6e6fa}
+a.boutique{background:var(--jaune);border-color:var(--jaune);color:#14202e}
+a.boutique small{color:#3b4656}
 </style>
 <section class="band tete" aria-labelledby="titre-ext">
   <div class="large">
     <div>
-      <span class="bientot">Bientôt disponible</span>
+      <span class="bientot">En cours de validation</span>
       <h1 id="titre-ext" class="cursive">Toutes les pages web en couleurs, en un clic</h1>
       <p>Arc-en-syllabes colore les syllabes des articles, des sites éducatifs ou des recettes que vous lisez en français, et grise les lettres muettes. Un clic sur l’icône, ou Alt + Maj + S, et la page se transforme.</p>
-      <p class="magasins">Prévue pour Chrome, Edge et Firefox.</p>
+      <!-- Boutiques : quand une fiche est publiée, remplacer son <span> par <a class="boutique" href="ADRESSE"><b>Ajouter à …</b><small>Gratuit</small></a> -->
+      <div class="boutiques" aria-label="Disponibilité par navigateur">
+        <span class="boutique" data-boutique="firefox"><b>Firefox</b><small>en cours de validation</small></span>
+        <span class="boutique" data-boutique="edge"><b>Microsoft Edge</b><small>en cours de validation</small></span>
+        <span class="boutique" data-boutique="chrome"><b>Google Chrome</b><small>bientôt</small></span>
+      </div>
     </div>
     <img src="img/page-coloree.webp" width="1200" height="590" alt="Une page d’encyclopédie pour enfants dont les syllabes sont colorées en rouge et bleu, avec le panneau de réglages de l’extension ouvert">
   </div>
@@ -70,6 +80,26 @@
       <figure><img src="img/lecture-adaptee.webp" width="1040" height="620" alt="Un texte affiché en police OpenDyslexic, avec plus d’espace entre les lettres et les lignes" loading="lazy"><figcaption><h3>Une lecture adaptée</h3><p>Police OpenDyslexic intégrée, espacement des lettres, des mots et des lignes réglable.</p></figcaption></figure>
       <figure><img src="img/fiches.webp" width="1180" height="620" alt="L’Atelier de fiches : un texte collé à gauche, une fiche colorée prête à imprimer à droite" loading="lazy"><figcaption><h3>L’Atelier de fiches</h3><p>Sélectionnez un passage, clic droit, et l’Atelier en fait une fiche de lecture colorée à imprimer.</p></figcaption></figure>
     </div>
+  </div>
+</section>
+
+<style>
+.installer ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:820px){.installer ol{grid-template-columns:minmax(0,1fr)}}
+.installer li{border-top:3px solid var(--c,#d32f2f);padding-top:14px}
+.installer li:nth-child(2){--c:#1565c0}.installer li:nth-child(3){--c:#e0a100}
+.installer h3{margin:0 0 6px}
+.installer p{margin:0;color:var(--doux)}
+kbd{font:700 .9em "Andika",system-ui,sans-serif;border:1px solid var(--trait);border-bottom-width:3px;border-radius:6px;padding:1px 6px;background:var(--fond)}
+</style>
+<section class="band installer" aria-labelledby="titre-installer">
+  <div class="large">
+    <h2 id="titre-installer">L’installer en trois étapes</h2>
+    <ol>
+      <li><h3>Ajouter</h3><p>Ouvrez la fiche Arc-en-syllabes dans la boutique de votre navigateur (Firefox, Edge ou Chrome) et cliquez sur « Ajouter ». C’est gratuit, sans compte.</p></li>
+      <li><h3>Épingler</h3><p>Cliquez sur la pièce de puzzle en haut à droite du navigateur, puis épinglez Arc-en-syllabes pour garder son icône à portée de main.</p></li>
+      <li><h3>Colorer</h3><p>Sur une page en français, cliquez sur l’icône puis sur « Colorer cette page », ou tapez <kbd>Alt</kbd> + <kbd>Maj</kbd> + <kbd>S</kbd>. Un second clic remet la page comme avant.</p></li>
+    </ol>
   </div>
 </section>
 
