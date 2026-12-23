@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension Arc-en-syllabes</title>
+<meta name="claude:search" content="Page de présentation d'une extension de navigateur qui colore les syllabes des pages web en français, grise les lettres muettes et propose une police pour lecteurs dyslexiques. Elle montre des captures d'écran de pages colorées, la liste des aides et la façon dont la vie privée est protégée.">
+<meta name="description" content="L’extension Arc-en-syllabes colore les syllabes de n’importe quelle page web en français, grise les lettres muettes et adapte la lecture. Bientôt sur Chrome, Edge et Firefox.">
+<link rel="canonical" href="https://bricolelabs.github.io/extension.html">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Extension Arc-en-syllabes : toutes les pages web en couleurs">
+<meta property="og:description" content="Syllabes en couleurs, lettres muettes en gris, police OpenDyslexic, sur n’importe quelle page web.">
+<meta property="og:url" content="https://bricolelabs.github.io/extension.html">
+<meta property="og:image" content="https://bricolelabs.github.io/img/apercu-partage.jpg">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a class="marque" href="./"><img src="img/icone-192.png" alt="" width="34" height="34"><span class="logo"><span class="r">Arc</span>-<span class="b">en</span>-<span class="r">syl</span><span class="b">la</span><span class="r">bes</span></span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="./#outil">L’outil</a>
+    <a href="./#aides">Les aides</a>
+    <a href="extension.html" aria-current="page">Extension</a>
+    <a href="./#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<style>
+.tete{background:var(--bande);color:#fff}
+.tete .large{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:center}
+@media(max-width:880px){.tete .large{grid-template-columns:minmax(0,1fr)}}
+.tete h1{font-size:clamp(28px,3.6vw,44px);margin:0 0 14px}
+.tete p{color:#e3eefb;font-size:clamp(17px,1.6vw,20px);max-width:48ch}
+.tete img{border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.bientot{display:inline-block;background:var(--jaune);color:#14202e;font-weight:700;border-radius:999px;padding:4px 14px;margin-bottom:14px;font-size:15px}
+.tete .magasins{font-weight:700;color:#fff;margin:0}
+</style>
+<section class="band tete" aria-labelledby="titre-ext">
+  <div class="large">
+    <div>
+      <span class="bientot">Bientôt disponible</span>
+      <h1 id="titre-ext" class="cursive">Toutes les pages web en couleurs, en un clic</h1>
+      <p>Arc-en-syllabes colore les syllabes des articles, des sites éducatifs ou des recettes que vous lisez en français, et grise les lettres muettes. Un clic sur l’icône, ou Alt + Maj + S, et la page se transforme.</p>
+      <p class="magasins">Prévue pour Chrome, Edge et Firefox.</p>
+    </div>
+    <img src="img/page-coloree.webp" width="1200" height="590" alt="Une page d’encyclopédie pour enfants dont les syllabes sont colorées en rouge et bleu, avec le panneau de réglages de l’extension ouvert">
+  </div>
+</section>
+
+<style>
+.vues .large>h2{margin-bottom:24px}
+.galerie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:900px){.galerie{grid-template-columns:minmax(0,1fr)}}
+.galerie figure{margin:0}
+.galerie img{border-radius:8px;box-shadow:0 0 0 1px var(--trait),0 10px 24px rgba(0,0,0,.12)}
+.galerie figcaption h3{margin:14px 0 4px}
+.galerie figcaption p{color:var(--doux);margin:0}
+</style>
+<section class="band vues" aria-labelledby="titre-vues">
+  <div class="large">
+    <h2 id="titre-vues">Ce que fait l’extension</h2>
+    <div class="galerie">
+      <figure><img src="img/aides.webp" width="1180" height="540" alt="Comparaison des modes : couleurs, arcs sous les syllabes, sons surlignés et lettres muettes en gris" loading="lazy"><figcaption><h3>Des aides au choix</h3><p>Syllabes en deux ou trois couleurs, arcs, lettres muettes en gris, sons complexes surlignés, une ligne sur deux, et une règle de lecture qui suit la souris.</p></figcaption></figure>
+      <figure><img src="img/lecture-adaptee.webp" width="1040" height="620" alt="Un texte affiché en police OpenDyslexic, avec plus d’espace entre les lettres et les lignes" loading="lazy"><figcaption><h3>Une lecture adaptée</h3><p>Police OpenDyslexic intégrée, espacement des lettres, des mots et des lignes réglable.</p></figcaption></figure>
+      <figure><img src="img/fiches.webp" width="1180" height="620" alt="L’Atelier de fiches : un texte collé à gauche, une fiche colorée prête à imprimer à droite" loading="lazy"><figcaption><h3>L’Atelier de fiches</h3><p>Sélectionnez un passage, clic droit, et l’Atelier en fait une fiche de lecture colorée à imprimer.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.prive{background:var(--pale)}
+.prive .large{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+@media(max-width:820px){.prive .large{grid-template-columns:minmax(0,1fr)}}
+.prive ul{margin:0;padding-left:1.2em}
+.prive li{margin-bottom:10px}
+.prive .note{color:var(--doux);font-size:15px;margin-top:18px}
+</style>
+<section class="band prive" aria-labelledby="titre-prive">
+  <div class="large">
+    <div>
+      <h2 id="titre-prive">Rien ne quitte votre ordinateur</h2>
+      <p>Le découpage en syllabes se fait dans votre navigateur. L’extension ne voit que la page où vous la déclenchez.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Aucun texte, aucune page visitée, aucune donnée n’est envoyée : ni à nous, ni à personne.</li>
+        <li>Pas de compte, pas de publicité, pas de statistiques d’usage.</li>
+        <li>Pour qu’un site soit coloré automatiquement, l’extension vous demande la permission pour ce site-là seulement.</li>
+      </ul>
+      <p class="note">Les PDF ouverts dans le navigateur et les documents Google Docs ne peuvent pas être colorés par une extension. Pour ces textes, copiez-les dans <a href="./#outil">l’outil en ligne</a> ou dans l’Atelier. Détails dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.suite{text-align:center}
+.suite p{color:var(--doux);max-width:52ch;margin:0 auto 20px}
+</style>
+<section class="band suite" aria-labelledby="titre-suite">
+  <div class="large">
+    <h2 id="titre-suite">En attendant, essayez l’outil en ligne</h2>
+    <p>Les mêmes aides, gratuitement, pour fabriquer une fiche à partir de n’importe quel texte.</p>
+    <a class="btn" href="./#outil">Colorer un texte</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="band pied">
+  <div class="large">
+    <p>Arc-en-syllabes, un outil Bricole Labs. Polices Andika, Playwrite et OpenDyslexic sous licence libre SIL OFL.</p>
+    <nav aria-label="Liens du pied de page">
+      <a href="./">L’outil en ligne</a>
+      <a href="confidentialite.html">Confidentialité et mentions légales</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

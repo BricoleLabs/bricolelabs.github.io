@@ -1,0 +1,65 @@
+/* Arc-en-syllabes — feuille de style commune du site */
+@font-face{font-family:"Andika";src:url("../fonts/Andika-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Andika";src:url("../fonts/Andika-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Playwrite FR";src:url("../fonts/PlaywriteFR-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --bleu:#1565c0; --rouge:#d32f2f; --jaune:#ffc93c;
+  --fond:light-dark(#ffffff,#0e1726);
+  --encre:light-dark(#14202e,#e8eef6);
+  --doux:light-dark(#4d5b6b,#a9b6c6);
+  --trait:light-dark(#dde3ea,#26364d);
+  --panneau:light-dark(#ffffff,#152238);
+  --pale:light-dark(#eef4fb,#13243b);
+  --bande:light-dark(#1565c0,#0f3d7a);
+  --lien:light-dark(#1565c0,#8cc1ff);
+  --seyes:#9cb9e3; --seyes-fin:#dbe6f5; --marge:#e88f8f;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 "Andika",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--lien)}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+.cursive{font-family:"Playwrite FR","Andika",cursive;font-weight:400;line-height:1.45}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:21px}
+p{margin:0 0 1em}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.large{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.saut{position:absolute;left:16px;top:-80px;z-index:10;background:var(--jaune);color:#14202e;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none}
+.saut:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* En-tête */
+.entete{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;padding:12px max(5vw,16px);background:var(--bande);color:#fff}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:21px}
+.marque img{width:34px;height:34px;border-radius:8px}
+.logo .r{color:#ffb4a8}.logo .b{color:#fff}
+.nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;padding:8px 2px;font-size:16px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-bottom-color:var(--jaune)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--bleu);background:var(--bleu);color:#fff;font:700 16px "Andika",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.clair{background:transparent;color:var(--lien);border-color:var(--trait)}
+.btn.jaune{background:var(--jaune);border-color:var(--jaune);color:#14202e}
+
+/* Pied de page */
+.pied{border-top:1px solid var(--trait);color:var(--doux);font-size:15px}
+.pied .large{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.pied nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.pied p{margin:0}
+/* Bande de papier Seyès réutilisable */
+.seyes{--l:44px;background-color:#fff;background-image:linear-gradient(to bottom,var(--seyes) 0 1.5px,transparent 1.5px),linear-gradient(to bottom,transparent 0 calc(25% - 1px),var(--seyes-fin) calc(25% - 1px) 25%,transparent 25% calc(50% - 1px),var(--seyes-fin) calc(50% - 1px) 50%,transparent 50% calc(75% - 1px),var(--seyes-fin) calc(75% - 1px) 75%,transparent 75%);background-size:100% var(--l);background-position:0 var(--base,30px);line-height:var(--l);color:#1b1f2a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* Questions */
+.faq details{border-top:1px solid var(--trait);padding:14px 0}
+.faq details:last-child{border-bottom:1px solid var(--trait)}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
+.faq details p{margin:10px 0 0;color:var(--doux);max-width:70ch}

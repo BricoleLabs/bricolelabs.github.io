@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabes en couleur – Arc-en-syllabes</title>
+<meta name="claude:search" content="Outil gratuit en ligne qui colore les syllabes d'un texte français en alternant deux ou trois couleurs, grise les lettres muettes et ajoute des arcs sous les syllabes. On colle un texte à gauche et une page de cahier à lignes Seyès, prête à imprimer ou à copier dans un traitement de texte s'affiche à droite. Aussi appelé coloriage syllabique, lecture en couleur ou découpage en syllabes.">
+<meta name="description" content="Collez un texte en français : chaque syllabe prend sa couleur, les lettres muettes passent en gris, sur une page de cahier. Gratuit, sans inscription, prêt à imprimer ou à copier dans Word, LibreOffice ou Google Docs.">
+<link rel="canonical" href="https://bricolelabs.github.io/">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Syllabes en couleur, gratuitement – Arc-en-syllabes">
+<meta property="og:description" content="Collez un texte : syllabes en couleurs, lettres muettes en gris, fiche prête à imprimer.">
+<meta property="og:url" content="https://bricolelabs.github.io/">
+<meta property="og:image" content="https://bricolelabs.github.io/img/apercu-partage.jpg">
+<link rel="preload" href="fonts/Andika-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PlaywriteFR-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Arc-en-syllabes – syllabes en couleur","url":"https://bricolelabs.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"Tous (navigateur web)","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Bricole Labs"}}
+</script>
+</head>
+<body>
+<a class="saut" href="#outil">Aller directement à l’outil</a>
+
+<header class="entete">
+  <a class="marque" href="./"><img src="img/icone-192.png" alt="" width="34" height="34"><span class="logo"><span class="r">Arc</span>-<span class="b">en</span>-<span class="r">syl</span><span class="b">la</span><span class="r">bes</span></span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#outil" aria-current="page">L’outil</a>
+    <a href="#aides">Les aides</a>
+    <a href="extension.html">Extension</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<style>
+.hero{background:var(--bande);color:#fff;padding-top:clamp(24px,3vw,40px);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,4vw,50px);margin:0 0 14px;max-width:20ch;color:#fff}
+.hero .chapo{font-size:clamp(17px,1.6vw,20px);max-width:60ch;margin:0 0 26px;color:#e3eefb}
+.grille{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-areas:"texte zone" "options zone";grid-template-rows:auto 1fr;gap:20px 36px;align-items:start}
+.p-texte{grid-area:texte}.p-options{grid-area:options}
+.zone{grid-area:zone;position:sticky;top:16px;display:grid;gap:12px}
+@media(max-width:900px){.grille{grid-template-columns:minmax(0,1fr);grid-template-areas:"texte" "zone" "options";grid-template-rows:auto}.zone{position:static}}
+.panneau{background:var(--panneau);color:var(--encre);border-radius:14px;padding:18px;display:grid;gap:16px}
+.panneau label,.panneau .titre-groupe{font-weight:700;font-size:15px;display:block}
+.panneau input[type=text],.panneau textarea,.panneau select{width:100%;margin-top:6px;font:16px/1.5 "Andika",system-ui,sans-serif;color:var(--encre);background:var(--fond);border:2px solid var(--trait);border-radius:8px;padding:10px 12px}
+.panneau input[type=text]:focus,.panneau textarea:focus,.panneau select:focus{border-color:var(--bleu);outline:none;box-shadow:0 0 0 3px var(--jaune)}
+.panneau textarea{resize:vertical;min-height:170px}
+.exemple{font-size:13px;color:var(--doux);margin:6px 0 0;font-weight:400}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.puce{position:relative;display:inline-flex}
+.puce input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.puce span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--trait);font-size:15px;font-weight:700;background:var(--fond)}
+.puce span::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid currentColor;opacity:.5}
+.puce input:checked+span{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.puce input:checked+span::before{background:var(--jaune);border-color:var(--jaune);opacity:1}
+.puce input:focus-visible+span{outline:3px solid var(--jaune);outline-offset:2px}
+.choix{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choix button{min-height:40px;padding:0 12px;border-radius:8px;border:2px solid var(--trait);background:var(--fond);color:var(--encre);font:700 15px "Andika",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.choix button[aria-pressed=true]{border-color:var(--bleu);box-shadow:inset 0 0 0 1px var(--bleu)}
+.pastilles{display:inline-flex;gap:2px}.pastilles i{width:12px;height:12px;border-radius:50%;display:block}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input[type=range]{width:100%;margin-top:10px;accent-color:var(--bleu);min-height:28px}
+.panneau output{font-weight:400;color:var(--doux)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.actions .btn{border-color:#fff}
+.actions .btn.clair{color:#fff;border-color:rgba(255,255,255,.55)}
+.statut{color:#fff;font-size:15px;min-height:1.4em;margin:0}
+.support{position:relative}
+.feuille{position:relative;z-index:1;background:#fff;color:#1b1f2a;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 22px 44px rgba(6,30,70,.35);min-height:460px;font-family:"Andika",Verdana,sans-serif;font-size:var(--taille,24px);line-height:var(--ligne,38px);padding:var(--ligne,38px) clamp(20px,4vw,48px) var(--ligne,38px) clamp(64px,8vw,96px);overflow-wrap:break-word}
+.feuille.cahier{--l:var(--ligne,38px);background-image:linear-gradient(to right,transparent calc(clamp(64px,8vw,96px) - 18px),var(--marge) calc(clamp(64px,8vw,96px) - 18px) calc(clamp(64px,8vw,96px) - 16px),transparent calc(clamp(64px,8vw,96px) - 16px)),linear-gradient(to bottom,var(--seyes) 0 1.5px,transparent 1.5px),linear-gradient(to bottom,transparent 0 calc(25% - 1px),var(--seyes-fin) calc(25% - 1px) 25%,transparent 25% calc(50% - 1px),var(--seyes-fin) calc(50% - 1px) 50%,transparent 50% calc(75% - 1px),var(--seyes-fin) calc(75% - 1px) 75%,transparent 75%);background-size:100% 100%,100% var(--l),100% var(--l);background-repeat:no-repeat,repeat-y,repeat-y;background-position:0 0,0 var(--base,30px),0 var(--base,30px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.feuille h1{font-size:1em;font-weight:700;line-height:var(--ligne,38px);margin:0 0 var(--ligne,38px);text-align:center;color:#1b1f2a;max-width:none}
+.feuille p{margin:0 0 var(--ligne,38px);line-height:var(--ligne,38px)}
+.feuille p:last-child{margin-bottom:0}
+.feuille .vide{color:#7a8593;font-size:18px}
+</style>
+<section class="band hero" id="outil" aria-labelledby="titre-outil">
+  <div class="large">
+    <h1 id="titre-outil" class="cursive">Mettez les syllabes en couleur</h1>
+    <p class="chapo">Collez un texte en français : chaque syllabe prend sa couleur et les lettres muettes passent en gris. Gratuit, sans inscription, et tout reste dans votre navigateur.</p>
+    <div class="grille">
+      <div class="panneau p-texte">
+        <div>
+          <label for="titre">Titre (facultatif)</label>
+          <input id="titre" type="text" autocomplete="off">
+        </div>
+        <div>
+          <label for="texte">Votre texte</label>
+          <textarea id="texte" rows="8" spellcheck="true"></textarea>
+          <p class="exemple"><span id="noteExemple">Texte d’exemple : remplacez-le par le vôtre. </span>Laissez une ligne vide entre deux paragraphes.</p>
+        </div>
+      </div>
+      <div class="zone">
+        <div class="actions">
+          <button class="btn jaune" type="button" id="copier">Copier pour Word</button>
+          <button class="btn" type="button" id="imprimer">Imprimer</button>
+          <button class="btn clair" type="button" id="effacer">Effacer le texte</button>
+          <button class="btn clair" type="button" id="exemple">Remettre l’exemple</button>
+        </div>
+        <p class="statut" id="statut" role="status" aria-live="polite"></p>
+        <div class="support">
+          <article class="feuille cahier" id="feuille" aria-label="Fiche colorée">
+            <h1 id="feuilleTitre" class="arc-bloc"></h1>
+            <div id="feuilleTexte"></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panneau p-options" role="group" aria-label="Réglages de la fiche">
+        <div>
+          <span class="titre-groupe" id="g-aides">Aides à la lecture</span>
+          <div class="puces" role="group" aria-labelledby="g-aides">
+            <label class="puce"><input type="checkbox" id="couleurs"><span>Syllabes en couleurs</span></label>
+            <label class="puce"><input type="checkbox" id="muettes"><span>Lettres muettes en gris</span></label>
+            <label class="puce"><input type="checkbox" id="arcs"><span>Arcs</span></label>
+            <label class="puce"><input type="checkbox" id="sons"><span>Sons complexes</span></label>
+            <label class="puce"><input type="checkbox" id="efinal"><span>« e » final en gris</span></label>
+            <label class="puce"><input type="checkbox" id="lignes"><span>Une ligne sur deux</span></label>
+          </div>
+        </div>
+        <div>
+          <span class="titre-groupe" id="g-couleurs">Couleurs</span>
+          <div class="choix" role="group" aria-labelledby="g-couleurs" id="nbCouleurs">
+            <button type="button" data-nb="2" aria-pressed="true">2 couleurs</button>
+            <button type="button" data-nb="3" aria-pressed="false">3 couleurs</button>
+          </div>
+          <div class="choix" role="group" aria-label="Palette" id="palettes"></div>
+        </div>
+        <div>
+          <span class="titre-groupe" id="g-page">Page</span>
+          <div class="puces" role="group" aria-labelledby="g-page">
+            <label class="puce"><input type="checkbox" id="cahier"><span>Lignes de cahier</span></label>
+          </div>
+        </div>
+        <div class="deux">
+          <div>
+            <label for="police">Police</label>
+            <select id="police"></select>
+          </div>
+          <div>
+            <label for="taille">Taille <output id="tailleVal" for="taille"></output></label>
+            <input id="taille" type="range" min="16" max="48" step="1" value="24">
+          </div>
+        </div>
+        <div>
+          <label for="interligne">Interligne <output id="interligneVal" for="interligne"></output></label>
+          <input id="interligne" type="range" min="1.1" max="2.6" step="0.1" value="1.1">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.aides h2{max-width:24ch}
+.aides .intro{color:var(--doux);max-width:62ch;margin-bottom:28px}
+.liste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+@media(max-width:760px){.liste{grid-template-columns:minmax(0,1fr)}}
+.aide{border-top:1px solid var(--trait);padding:22px 0;display:grid;gap:6px}
+.aide .demo{font-size:28px;justify-self:start;padding:0 18px 0 34px;border-radius:2px;box-shadow:0 0 0 1px var(--trait),0 6px 14px rgba(6,30,70,.10);max-width:100%;background-image:linear-gradient(to right,transparent 18px,var(--marge) 18px 20px,transparent 20px),linear-gradient(to bottom,var(--seyes) 0 1.5px,transparent 1.5px),linear-gradient(to bottom,transparent 0 calc(25% - 1px),var(--seyes-fin) calc(25% - 1px) 25%,transparent 25% calc(50% - 1px),var(--seyes-fin) calc(50% - 1px) 50%,transparent 50% calc(75% - 1px),var(--seyes-fin) calc(75% - 1px) 75%,transparent 75%);background-size:100% 100%,100% var(--l),100% var(--l);background-repeat:no-repeat,repeat-y,repeat-y;background-position:0 0,0 var(--base,30px),0 var(--base,30px)}
+.aide h3{margin:8px 0 0}
+.aide p{margin:0;color:var(--doux)}
+</style>
+<section class="band aides" id="aides" aria-labelledby="titre-aides">
+  <div class="large">
+    <h2 id="titre-aides">Des aides qu’on règle selon le lecteur</h2>
+    <p class="intro">Le découpage suit les syllabes écrites, comme à l’école : pa-pi-llon, é-lé-phant. On active seulement ce qui aide, et on garde le reste simple.</p>
+    <div class="liste">
+      <div class="aide"><div class="demo seyes" data-demo="Le papillon s’envole." data-mode="couleurs"></div><h3>Syllabes en deux ou trois couleurs</h3><p>Les syllabes alternent rouge et bleu, ou trois couleurs pour les mots longs. Trois palettes, dont une plus contrastée.</p></div>
+      <div class="aide"><div class="demo seyes" data-demo="Les oiseaux chantent." data-mode="muettes"></div><h3>Lettres muettes en gris</h3><p>Le « s » du pluriel, le « t » final, et même le « ent » des verbes au pluriel quand la phrase le montre.</p></div>
+      <div class="aide"><div class="demo seyes" data-demo="chocolat, hérisson" data-mode="arcs"></div><h3>Arcs sous les syllabes</h3><p>Un petit arc sous chaque syllabe, avec ou sans couleurs, pour suivre le mot du doigt.</p></div>
+      <div class="aide"><div class="demo seyes" data-demo="Le roi mange du gâteau." data-mode="sons"></div><h3>Sons complexes surlignés</h3><p>ou, on, an, oi, eau, ch, gn… chaque son a sa couleur de fond, toujours la même.</p></div>
+      <div class="aide"><div class="demo seyes" style="font-family:'Arc OpenDyslexic',sans-serif;font-size:24px">Lire plus à l’aise</div><h3>Police, taille et interligne</h3><p>Police OpenDyslexic, Arial, Verdana ou Comic Sans, texte jusqu’à 48 px, lignes plus espacées, une ligne sur deux surlignée.</p></div>
+      <div class="aide"><div class="demo seyes" data-demo="une petite fille sage" data-mode="efinal"></div><h3>« e » final en gris</h3><p>Pour les tout débutants, le « e » qu’on n’entend pas en fin de mot peut aussi s’effacer en gris.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.public{background:var(--pale)}
+.colonnes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:8px}
+@media(max-width:900px){.colonnes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.colonnes{grid-template-columns:minmax(0,1fr)}}
+.colonnes h3{color:var(--lien)}
+.colonnes h3::before{content:"";display:block;width:44px;height:12px;margin-bottom:10px;border:3.5px solid var(--c,#d32f2f);border-top:0;border-radius:0 0 22px 22px/0 0 12px 12px}
+.colonnes div:nth-child(2){--c:#1565c0}.colonnes div:nth-child(3){--c:#e0a100}.colonnes div:nth-child(4){--c:#2e7d32}
+.colonnes p{color:var(--doux);margin:0}
+</style>
+<section class="band public" aria-labelledby="titre-public">
+  <div class="large">
+    <h2 id="titre-public">Pour qui ?</h2>
+    <div class="colonnes">
+      <div><h3>Les parents</h3><p>Pour la lecture du soir ou les devoirs : on colle le texte de la leçon et on imprime une version plus facile à déchiffrer.</p></div>
+      <div><h3>Les enseignants</h3><p>Pour préparer en quelques secondes des fiches adaptées, en couleurs ou avec des arcs, sans retaper le texte.</p></div>
+      <div><h3>Orthophonistes et AESH</h3><p>Pour fabriquer des supports sur mesure : sons ciblés, police, taille et interligne réglés pour chaque enfant.</p></div>
+      <div><h3>Les lecteurs en difficulté</h3><p>Pour les lecteurs débutants, les enfants dys et toute personne qui lit plus confortablement avec des repères visuels.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ext{background:var(--bande);color:#fff}
+.ext .large{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+@media(max-width:860px){.ext .large{grid-template-columns:minmax(0,1fr)}}
+.ext p{color:#e3eefb;max-width:52ch}
+.ext img{border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.ext .bientot{display:inline-block;background:var(--jaune);color:#14202e;font-weight:700;border-radius:999px;padding:4px 14px;margin-bottom:14px;font-size:15px}
+</style>
+<section class="band ext" aria-labelledby="titre-ext">
+  <div class="large">
+    <div>
+      <span class="bientot">Bientôt sur Chrome, Edge et Firefox</span>
+      <h2 id="titre-ext">Et sur toutes les pages web, en un clic</h2>
+      <p>L’extension Arc-en-syllabes colore directement les articles, les sites éducatifs ou les recettes que vous lisez, avec les mêmes réglages. Elle fonctionne entièrement sur votre ordinateur.</p>
+      <a class="btn jaune" href="extension.html">Découvrir l’extension</a>
+    </div>
+    <img src="img/page-coloree.webp" width="1200" height="590" alt="Une page web d’encyclopédie pour enfants dont toutes les syllabes sont colorées en rouge et bleu" loading="lazy">
+  </div>
+</section>
+
+<section class="band faq" id="questions" aria-labelledby="titre-faq">
+  <div class="large">
+    <h2 id="titre-faq">Questions fréquentes</h2>
+    <details><summary>C’est vraiment gratuit ?</summary><p>Oui. L’outil est gratuit, sans inscription et sans publicité.</p></details>
+    <details><summary>Mes textes sont-ils envoyés quelque part ?</summary><p>Non. Le découpage se fait dans votre navigateur. Le texte n’est envoyé à aucun serveur ; il est seulement gardé sur votre appareil pour le retrouver à votre prochaine visite.</p></details>
+    <details><summary>Comment les syllabes sont-elles découpées ?</summary><p>Selon les syllabes écrites, comme on les apprend à l’école : pa-pi-llon, é-lé-phant, bi-bli-o-thè-que. Les lettres muettes sont repérées d’après l’orthographe et, pour les verbes au pluriel, d’après le reste de la phrase.</p></details>
+    <details><summary>L’outil peut-il se tromper ?</summary><p>Oui, parfois : noms propres, mots étrangers ou mots qui s’écrivent pareil mais se lisent différemment selon le sens, comme « fils » (mes fils, les fils électriques). Relisez la fiche avant de la donner à un enfant.</p></details>
+    <details><summary>Comment garder les couleurs dans Word ou Google Docs ?</summary><p>Cliquez sur « Copier pour Word », puis collez dans votre document. Les couleurs, les lettres grises et les sons surlignés sont conservés ; les arcs et le surlignage d’une ligne sur deux ne passent pas dans un traitement de texte.</p></details>
+    <details><summary>Les couleurs ne s’impriment pas, que faire ?</summary><p>Dans la fenêtre d’impression, ouvrez les paramètres et cochez « Graphiques d’arrière-plan » (ou « Imprimer les couleurs d’arrière-plan »).</p></details>
+    <details><summary>Est-ce que ça remplace un orthophoniste ?</summary><p>Non. C’est un outil de mise en forme qui peut rendre un texte plus facile à déchiffrer. Si vous vous inquiétez pour la lecture d’un enfant, parlez-en à son enseignant ou à un professionnel de santé.</p></details>
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"C’est vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L’outil est gratuit, sans inscription et sans publicité."}},
+{"@type":"Question","name":"Mes textes sont-ils envoyés quelque part ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le découpage se fait dans votre navigateur. Le texte n’est envoyé à aucun serveur ; il est seulement gardé sur votre appareil pour le retrouver à votre prochaine visite."}},
+{"@type":"Question","name":"Comment les syllabes sont-elles découpées ?","acceptedAnswer":{"@type":"Answer","text":"Selon les syllabes écrites, comme on les apprend à l’école : pa-pi-llon, é-lé-phant, bi-bli-o-thè-que. Les lettres muettes sont repérées d’après l’orthographe et, pour les verbes au pluriel, d’après le reste de la phrase."}},
+{"@type":"Question","name":"L’outil peut-il se tromper ?","acceptedAnswer":{"@type":"Answer","text":"Oui, parfois : noms propres, mots étrangers ou mots qui s’écrivent pareil mais se lisent différemment selon le sens, comme « fils » (mes fils, les fils électriques). Relisez la fiche avant de la donner à un enfant."}},
+{"@type":"Question","name":"Comment garder les couleurs dans Word ou Google Docs ?","acceptedAnswer":{"@type":"Answer","text":"Cliquez sur « Copier pour Word », puis collez dans votre document. Les couleurs, les lettres grises et les sons surlignés sont conservés ; les arcs et le surlignage d’une ligne sur deux ne passent pas dans un traitement de texte."}},
+{"@type":"Question","name":"Les couleurs ne s’impriment pas, que faire ?","acceptedAnswer":{"@type":"Answer","text":"Dans la fenêtre d’impression, ouvrez les paramètres et cochez « Graphiques d’arrière-plan » (ou « Imprimer les couleurs d’arrière-plan »)."}},
+{"@type":"Question","name":"Est-ce que ça remplace un orthophoniste ?","acceptedAnswer":{"@type":"Answer","text":"Non. C’est un outil de mise en forme qui peut rendre un texte plus facile à déchiffrer. Si vous vous inquiétez pour la lecture d’un enfant, parlez-en à son enseignant ou à un professionnel de santé."}}
+]}
+</script>
+
+</main>
+
+<footer class="band pied">
+  <div class="large">
+    <p>Arc-en-syllabes, un outil Bricole Labs. Polices Andika, Playwrite et OpenDyslexic sous licence libre SIL OFL.</p>
+    <nav aria-label="Liens du pied de page">
+      <a href="extension.html">L’extension</a>
+      <a href="confidentialite.html">Confidentialité et mentions légales</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+@media print{
+  .entete,.panneau,.actions,.statut,.hero>.large>h1,.chapo,main>section:not(#outil),.pied{display:none!important}
+  body,.hero{background:#fff!important;padding:0!important}
+  .grille{display:block}
+  .feuille{box-shadow:none;padding:0;min-height:0;border-radius:0}
+}
+</style>
+<script src="js/syllabes.js"></script>
+<script src="js/rendu.js"></script>
+<script src="js/outil.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
