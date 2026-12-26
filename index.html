@@ -208,15 +208,21 @@ input[type=range]{width:100%;margin-top:10px;accent-color:var(--bleu);min-height
 @media(max-width:860px){.ext .large{grid-template-columns:minmax(0,1fr)}}
 .ext p{color:#e3eefb;max-width:52ch}
 .ext img{border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.ext-boutons{display:flex;flex-wrap:wrap;gap:10px}
+.btn.clair-ext{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
 .ext .bientot{display:inline-block;background:var(--jaune);color:#14202e;font-weight:700;border-radius:999px;padding:4px 14px;margin-bottom:14px;font-size:15px}
 </style>
 <section class="band ext" aria-labelledby="titre-ext">
   <div class="large">
     <div>
-      <span class="bientot">Bientôt sur Firefox, Edge et Chrome</span>
+      <span class="bientot">Disponible sur Firefox et Edge, bientôt sur Chrome</span>
       <h2 id="titre-ext">Et sur toutes les pages web, en un clic</h2>
       <p>L’extension Arc-en-syllabes colore directement les articles, les sites éducatifs ou les recettes que vous lisez, avec les mêmes réglages. Elle fonctionne entièrement sur votre ordinateur.</p>
-      <a class="btn jaune" href="extension.html">Découvrir l’extension</a>
+      <div class="ext-boutons">
+        <a class="btn jaune" href="https://addons.mozilla.org/fr/firefox/addon/arc-en-syllabes/">Ajouter à Firefox</a>
+        <a class="btn jaune" href="https://microsoftedge.microsoft.com/addons/detail/arcensyllabes-%E2%80%93-lecture/dbpnifadepnnliamghbljlldlblkdnoo">Ajouter à Edge</a>
+        <a class="btn clair-ext" href="extension.html">En savoir plus</a>
+      </div>
     </div>
     <img src="img/page-coloree.webp" width="1200" height="590" alt="Une page web d’encyclopédie pour enfants dont toutes les syllabes sont colorées en rouge et bleu" loading="lazy">
   </div>
